@@ -1,0 +1,50 @@
+<section class="panel profile-page">
+  <h2>Trainer profile</h2>
+  <p class="muted">Local GraphQL · updateTrainer mutation (trainer id {{ ui.currentTrainerId() }})</p>
+
+  @if (message()) {
+    <p class="banner" [class.error-banner]="message()?.includes('failed')">{{ message() }}</p>
+  }
+
+  <form class="profile-form" [formGroup]="form" (ngSubmit)="save()">
+    <div class="profile-form__avatar">
+      @if (avatarUrl()) {
+        <img [src]="avatarUrl()" alt="Trainer avatar" />
+      } @else {
+        <div class="placeholder">No avatar</div>
+      }
+    </div>
+
+    <label class="field">
+      <span>Name</span>
+      <input formControlName="name" type="text" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <em class="field-error">Name is required.</em>
+      }
+    </label>
+
+    <label class="field">
+      <span>Region</span>
+      <input formControlName="region" type="text" />
+    </label>
+
+    <label class="field">
+      <span>Rank</span>
+      <input formControlName="rank" type="text" />
+    </label>
+
+    <label class="field">
+      <span>Badges</span>
+      <input formControlName="badge_count" type="number" min="0" />
+    </label>
+
+    <label class="field">
+      <span>Avatar URL</span>
+      <input formControlName="avatar_url" type="url" />
+    </label>
+
+    <button type="submit" class="save-btn" [disabled]="saving() || form.invalid">
+      {{ saving() ? 'Saving…' : 'Save profile' }}
+    </button>
+  </form>
+</section>

@@ -1,0 +1,99 @@
+<section class="panel">
+  <h2>Pokédex Table</h2>
+
+  <div class="toolbar">
+    <input
+      type="search"
+      placeholder="Search name…"
+      [ngModel]="nameFilter()"
+      (ngModelChange)="onSearchChange($event)"
+    />
+    <select [ngModel]="typeFilter()" (ngModelChange)="typeFilter.set($event); applyFilters()">
+      <option value="">All types</option>
+      <option value="Fire">Fire</option>
+      <option value="Water">Water</option>
+      <option value="Grass">Grass</option>
+      <option value="Electric">Electric</option>
+    </select>
+    <label>
+      Total min {{ totalMin() }}
+      <input type="range" min="0" max="700" [ngModel]="totalMin()" (ngModelChange)="totalMin.set(+$event); applyFilters()" />
+    </label>
+    <label>
+      Total max {{ totalMax() }}
+      <input type="range" min="0" max="700" [ngModel]="totalMax()" (ngModelChange)="totalMax.set(+$event); applyFilters()" />
+    </label>
+    <button type="button" (click)="bulkAddToTeam()" [disabled]="selectedIds().size === 0">
+      Add to Team ({{ selectedIds().size }})
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Loading Pokémon…</p>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th (click)="sortBy('id')" class="sortable">#</th>
+        <th (click)="sortBy('name')" class="sortable">Name</th>
+        <th>Types</th>
+        <th (click)="sortBy('hp')" class="sortable">HP</th>
+        <th (click)="sortBy('attack')" class="sortable">Atk</th>
+        <th (click)="sortBy('defense')" class="sortable">Def</th>
+        <th (click)="sortBy('spAtk')" class="sortable">SpA</th>
+        <th (click)="sortBy('spDef')" class="sortable">SpD</th>
+        <th (click)="sortBy('speed')" class="sortable">Spe</th>
+        <th (click)="sortBy('total')" class="sortable">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of pagedRows(); track row.id) {
+        <tr (click)="openDetail(row)" class="row-click">
+          <td (click)="$event.stopPropagation()">
+            <input
+              type="checkbox"
+              [checked]="selectedIds().has(row.id)"
+              (change)="toggleSelect(row.id, $any($event.target).checked)"
+            />
+          </td>
+          <td>{{ row.id }}</td>
+          <td>
+            @if (row.spriteUrl) {
+              <img class="sprite" [src]="row.spriteUrl" [alt]="row.name" />
+            }
+            {{ row.name }}
+          </td>
+          <td>
+            @for (t of row.types; track t) {
+              <app-type-badge [label]="t" />
+            }
+          </td>
+          <td>{{ row.hp }}</td>
+          <td>{{ row.attack }}</td>
+          <td>{{ row.defense }}</td>
+          <td>{{ row.spAtk }}</td>
+          <td>{{ row.spDef }}</td>
+          <td>{{ row.speed }}</td>
+          <td>{{ row.total }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="pager">
+    <select [ngModel]="pageSize()" (ngModelChange)="setPageSize(+$event)">
+      @for (s of pageSizes; track s) {
+        <option [value]="s">{{ s }} / page</option>
+      }
+    </select>
+    <button type="button" (click)="prevPage()" [disabled]="pageIndex() === 0">Prev</button>
+    <span>Page {{ pageIndex() + 1 }} / {{ totalPages() }}</span>
+    <button type="button" (click)="nextPage()" [disabled]="pageIndex() >= totalPages() - 1">Next</button>
+  </div>
+</section>
+
+@if (selectedId(); as id) {
+  <app-pokemon-detail-panel [pokemonId]="id" (closed)="closePanel()" />
+}

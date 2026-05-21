@@ -1,0 +1,5 @@
+@if (isBrowser) {
+  <canvas baseChart [data]="chartData" [options]="chartOptions" type="radar" height="220"></canvas>
+} @else {
+  <div class="chart-placeholder">Stats chart (browser only)</div>
+}

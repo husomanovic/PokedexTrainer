@@ -1,0 +1,69 @@
+<div class="panel" [class.open]="true">
+  <button type="button" class="close" (click)="close()">×</button>
+
+  @if (loading() && !detail()) {
+    <p>Loading…</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  @if (detail(); as p) {
+    <h2>#{{ p.id }} {{ p.name }}</h2>
+    <div class="tags">
+      @for (t of p.types; track t) {
+        <app-type-badge [label]="t" />
+      }
+    </div>
+
+    <app-pokemon-radar-chart [stats]="p.stats" />
+
+    <section class="media">
+      @if (hasVideo()) {
+        <div class="video-wrap">
+          <iframe [src]="safeVideoUrl" title="Pokémon video" allowfullscreen></iframe>
+          @if (!videoPlaying()) {
+            <button type="button" class="overlay" (click)="toggleVideo()">▶ Play</button>
+          }
+        </div>
+      } @else {
+        <div class="placeholder">
+          @if (artwork()) {
+            <img [src]="artwork()!" [alt]="p.name" />
+          }
+          <p>No video available</p>
+        </div>
+      }
+
+      <div class="cry">
+        <button type="button" (click)="playCry(cryPlay)">🔊 Play cry</button>
+        <audio #cryPlay [src]="cryUrl" (ended)="cryPlaying.set(false)"></audio>
+        <span class="wave" [class.active]="cryPlaying()">〰️〰️〰️</span>
+      </div>
+    </section>
+
+    @if (p.abilities.length) {
+      <h3>Abilities</h3>
+      <ul>
+        @for (a of p.abilities; track a.name) {
+          <li>{{ a.name }} — {{ a.effect }}</li>
+        }
+      </ul>
+    }
+    @if (p.moves.length) {
+      <h3>Moves</h3>
+      <ul>
+        @for (m of p.moves; track m.name) {
+          <li>{{ m.name }} @if (m.level) { (Lv {{ m.level }}) }</li>
+        }
+      </ul>
+    }
+    @if (p.evolutionChain.length) {
+      <h3>Evolution</h3>
+      <ul>
+        @for (e of p.evolutionChain; track e.id) {
+          <li>#{{ e.id }} {{ e.name }}</li>
+        }
+      </ul>
+    }
+  }
+</div>

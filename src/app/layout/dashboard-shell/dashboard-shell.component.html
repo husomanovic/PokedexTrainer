@@ -1,0 +1,45 @@
+<div class="shell" [class.sidebar-collapsed]="!sidebarOpen()">
+  <header class="shell__header">
+    <h1>Pokédex Trainer Dashboard</h1>
+    <p>Win rate: {{ winRate().label }}</p>
+    <button type="button" class="secondary" (click)="toggleSidebar()">
+      {{ sidebarOpen() ? 'Hide sidebar' : 'Show sidebar' }}
+    </button>
+  </header>
+
+  <nav class="shell__nav">
+    <a routerLink="/pokedex" routerLinkActive="active" (click)="setTab('pokedex')">Pokédex</a>
+    <a routerLink="/types" routerLinkActive="active" (click)="setTab('types')">Types</a>
+    <a routerLink="/teams" routerLinkActive="active" (click)="setTab('teams')">Team Builder</a>
+    <a routerLink="/battles" routerLinkActive="active" (click)="setTab('battles')">Battles</a>
+    <a routerLink="/profile" routerLinkActive="active" (click)="setTab('profile')">Profile</a>
+  </nav>
+
+  <div class="shell__body">
+    @if (sidebarOpen()) {
+      <aside class="shell__sidebar">
+        <h2>Trainer panel</h2>
+        <dl>
+          <dt>Active section</dt>
+          <dd>{{ activeTab() }}</dd>
+          <dt>Trainer ID</dt>
+          <dd>{{ trainerId() }}</dd>
+          <dt>Win rate</dt>
+          <dd>{{ winRate().label }} ({{ winRate().wins }}W / {{ winRate().losses }}L)</dd>
+          @if (selectedPokemonId(); as id) {
+            <dt>Selected Pokémon</dt>
+            <dd>#{{ id }}</dd>
+          }
+        </dl>
+        <p class="shell__hint">
+          On <strong>Pokédex</strong>, click a table row to open the detail panel (stats, video, cry).
+        </p>
+        <a routerLink="/pokedex" class="shell__sidebar-link">Go to Pokédex →</a>
+      </aside>
+    }
+
+    <main class="shell__main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

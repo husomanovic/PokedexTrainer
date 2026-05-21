@@ -1,0 +1,42 @@
+<section class="panel">
+  <h2>Trainer teams</h2>
+  <p class="muted">Local GraphQL · create / update / delete</p>
+
+  @if (message()) {
+    <p class="banner">{{ message() }}</p>
+  }
+
+  <form class="form" (ngSubmit)="save()">
+    <h3>{{ editingId ? 'Edit team' : 'New team' }}</h3>
+    <label>
+      Name
+      <input [(ngModel)]="formName" name="name" required />
+    </label>
+    <label>
+      Pokémon IDs (comma-separated)
+      <input [(ngModel)]="formPokemonIds" name="ids" placeholder="25, 6, 9" />
+    </label>
+    <div class="form__actions">
+      <button type="submit">{{ editingId ? 'Update' : 'Create' }}</button>
+      @if (editingId) {
+        <button type="button" class="secondary" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+  </form>
+
+  @if (loading()) { <p>Loading…</p> }
+
+  <ul class="team-list">
+    @for (t of teams(); track t.id) {
+      <li>
+        <strong>{{ t.name }}</strong>
+        <span>IDs: {{ t.pokemon_ids.join(', ') }}</span>
+        <small>{{ t.created_at | date: 'mediumDate' }}</small>
+        <div>
+          <button type="button" (click)="startEdit(t)">Edit</button>
+          <button type="button" class="danger" (click)="remove(t.id)">Delete</button>
+        </div>
+      </li>
+    }
+  </ul>
+</section>

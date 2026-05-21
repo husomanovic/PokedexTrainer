@@ -1,0 +1,68 @@
+<a routerLink="/pokemon" class="back">← Back to list</a>
+
+@if (loading()) {
+  <p class="muted">Loading…</p>
+}
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (pokemon(); as p) {
+  <section class="detail panel">
+    <div class="detail__hero">
+      @if (p.spriteUrl) {
+        <img [src]="p.spriteUrl" [alt]="p.name" />
+      }
+      <div>
+        <h2>#{{ p.id }} {{ p.name }}</h2>
+        <p>Height {{ p.height }} · Weight {{ p.weight }}</p>
+        <div class="tags">
+          @for (t of p.types; track t) {
+            <span class="tag type-{{ t | lowercase }}">{{ t }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Stats</h3>
+        <ul>
+          @for (s of p.stats; track s.name) {
+            <li><span>{{ s.name }}</span><strong>{{ s.base_stat }}</strong></li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>Abilities</h3>
+        <ul class="abilities">
+          @for (a of p.abilities; track a.name) {
+            <li>
+              <strong>{{ a.name }}</strong>
+              @if (a.is_hidden) { <em>(hidden)</em> }
+              <p>{{ a.effect }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>Moves</h3>
+        <ul>
+          @for (m of p.moves; track m.name) {
+            <li>{{ m.name }} @if (m.level) { (Lv {{ m.level }}) }</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <h3>Evolution chain</h3>
+        <ol class="evo">
+          @for (e of p.evolutionChain; track e.id) {
+            <li>
+              <a [routerLink]="['/pokemon', e.id]">#{{ e.id }} {{ e.name }}</a>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+}

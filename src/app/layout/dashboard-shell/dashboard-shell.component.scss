@@ -1,0 +1,111 @@
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2rem;
+}
+
+.shell__header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.shell__header p {
+  margin: 0.25rem 0 0.5rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.shell__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.shell__nav a {
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.9rem;
+  background: #f1f5f9;
+}
+
+.shell__nav a.active {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.shell__body {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.shell.sidebar-collapsed .shell__body {
+  grid-template-columns: 1fr;
+}
+
+.shell__sidebar {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.shell__sidebar h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.shell__sidebar dl {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+}
+
+.shell__sidebar dt {
+  color: #475569;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.shell__sidebar dd {
+  margin: 0.15rem 0 0;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.shell__hint {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+
+.shell__sidebar-link {
+  display: inline-block;
+  font-size: 0.85rem;
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.shell__sidebar-link:hover {
+  text-decoration: underline;
+}
+
+.shell__main {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .shell__body {
+    grid-template-columns: 1fr;
+  }
+}

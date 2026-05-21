@@ -1,0 +1,122 @@
+<section class="panel">
+  <h2>Team Builder</h2>
+  <p class="muted">Total base stats (computed): {{ teamTotalStats() }} · Coverage: {{ ui.typeCoverageSummary() }}</p>
+
+  @if (advisory()) {
+    <p class="advisory" role="status">
+      <strong>Tip (does not block save):</strong> {{ advisory() }}
+    </p>
+  }
+  @if (saveMessage()) {
+    <p class="banner">{{ saveMessage() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Team name
+      <input formControlName="name" />
+      @if (form.get('name')?.touched && form.get('name')?.hasError('required')) {
+        <span class="error">Name is required.</span>
+      }
+      @if (form.get('name')?.touched && form.get('name')?.hasError('minlength')) {
+        <span class="error">Min 3 characters.</span>
+      }
+      @if (form.get('name')?.hasError('teamNameTaken')) {
+        <span class="error">Team name already exists.</span>
+      }
+    </label>
+
+    <div class="typeahead">
+      <label>Add Pokémon (autocomplete)</label>
+      <input [formControl]="typeaheadControl" placeholder="Search…" />
+      <ul class="dropdown">
+        @for (p of typeaheadResults(); track p.id) {
+          <li>
+            <button type="button" (click)="addMember(p)">
+              @if (p.spriteUrl) {
+                <img [src]="p.spriteUrl" [alt]="p.name" />
+              }
+              {{ p.name }}
+              @for (t of p.types; track t) {
+                <app-type-badge [label]="t" />
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="chips">
+      @for (ctrl of members().controls; track $index) {
+        <span class="chip">
+          {{ ctrl.value.name }}
+          <button type="button" (click)="removeMember($index)">×</button>
+        </span>
+      }
+    </div>
+
+    <label class="toggle">
+      <input type="checkbox" [checked]="competitiveOn()" (change)="setCompetitive($any($event.target).checked)" />
+      Competitive Mode
+    </label>
+
+    @if (competitiveOn()) {
+      <label>
+        Tier
+        <select formControlName="tier">
+          <option value="OU">OU</option>
+          <option value="UU">UU</option>
+          <option value="RU">RU</option>
+          <option value="NU">NU</option>
+        </select>
+      </label>
+    }
+
+    <div formArrayName="members" class="members">
+      @for (ctrl of members().controls; track $index; let i = $index) {
+        <div class="member" [formGroupName]="i">
+          <h4>{{ ctrl.value.name }}</h4>
+          <label>Nickname <input formControlName="nickname" /></label>
+          <label>
+            Held item
+            <select formControlName="heldItem">
+              @for (item of heldItems; track item) {
+                <option [value]="item">{{ item }}</option>
+              }
+            </select>
+          </label>
+          @if (competitiveOn()) {
+            <div class="ev-grid">
+              <label>HP EV <input type="number" formControlName="evHp" min="0" max="252" /></label>
+              <label>Atk EV <input type="number" formControlName="evAtk" min="0" max="252" /></label>
+              <label>Def EV <input type="number" formControlName="evDef" min="0" max="252" /></label>
+              <label>SpA EV <input type="number" formControlName="evSpa" min="0" max="252" /></label>
+              <label>SpD EV <input type="number" formControlName="evSpd" min="0" max="252" /></label>
+              <label>Spe EV <input type="number" formControlName="evSpe" min="0" max="252" /></label>
+            </div>
+            @if (evSumError(i); as err) {
+              <span class="error">{{ err }}</span>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    @if (members().touched && members().hasError('minlength')) {
+      <span class="error">Add at least 1 Pokémon.</span>
+    }
+
+    <app-team-pie-chart [types]="chartTypes()" />
+
+    <button type="submit" [disabled]="form.invalid">
+      {{ form.pending ? 'Checking name…' : 'Save team' }}
+    </button>
+  </form>
+
+  <h3>Existing teams</h3>
+  <ul>
+    @for (t of teams(); track t.id) {
+      <li>{{ t.name }} — {{ t.pokemon_ids.join(', ') }}</li>
+    }
+  </ul>
+</section>

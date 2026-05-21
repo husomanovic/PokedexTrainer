@@ -1,0 +1,38 @@
+<section class="panel">
+  <div class="panel__head">
+    <h2>Browse Pokémon</h2>
+    <div class="pager">
+      <button type="button" (click)="prevPage()" [disabled]="offset() === 0 || loading()">Prev</button>
+      <span>Offset {{ offset() }}</span>
+      <button type="button" (click)="nextPage()" [disabled]="loading()">Next</button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Loading…</p>
+  }
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <div class="grid">
+    @for (p of pokemon(); track p.id) {
+      <a class="card" [routerLink]="['/pokemon', p.id]">
+        @if (p.spriteUrl) {
+          <img [src]="p.spriteUrl" [alt]="p.name" />
+        }
+        <h3>#{{ p.id }} {{ p.name }}</h3>
+        <div class="tags">
+          @for (t of p.types; track t) {
+            <span class="tag type-{{ t | lowercase }}">{{ t }}</span>
+          }
+        </div>
+        <p class="stats-line">
+          @for (s of p.stats.slice(0, 3); track s.name) {
+            <span>{{ s.name }} {{ s.base_stat }}</span>
+          }
+        </p>
+      </a>
+    }
+  </div>
+</section>

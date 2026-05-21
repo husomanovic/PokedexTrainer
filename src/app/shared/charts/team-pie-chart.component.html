@@ -1,0 +1,5 @@
+@if (isBrowser) {
+  <canvas baseChart [data]="chartData" [options]="chartOptions" type="doughnut" height="200"></canvas>
+} @else {
+  <div class="chart-placeholder">Team type chart (browser only)</div>
+}

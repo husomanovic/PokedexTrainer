@@ -1,0 +1,24 @@
+<section class="panel">
+  <h2>Type matchups</h2>
+  <p class="muted">Derived from store · shareReplay(1) on type effectiveness</p>
+
+  <div class="layout">
+    <ul class="type-list">
+      @for (row of effectiveness(); track row.type) {
+        <li>
+          <button type="button" [class.active]="selectedName() === row.type" (click)="pickType(row.type)">
+            {{ row.type }}
+          </button>
+        </li>
+      }
+    </ul>
+
+    @if (selectedRow(); as row) {
+      <div>
+        <h3>{{ row.type }}</h3>
+        <p><strong>Super effective vs:</strong> {{ row.superEffective.join(', ') || '—' }}</p>
+        <p><strong>Not very effective vs:</strong> {{ row.weakTo.join(', ') || '—' }}</p>
+      </div>
+    }
+  </div>
+</section>

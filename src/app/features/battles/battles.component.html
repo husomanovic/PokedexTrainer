@@ -1,0 +1,69 @@
+<section class="panel">
+  <h2>Battles</h2>
+  <p class="muted">Win rate: {{ winRate().label }} ({{ winRate().wins }}W / {{ winRate().losses }}L)</p>
+
+  <app-battle-bar-chart [monthly]="monthly()" />
+
+  @if (message()) {
+    <p class="banner">{{ message() }}</p>
+  }
+
+  <div class="split">
+    <div>
+      <form class="form" (ngSubmit)="logBattle()">
+        <h3>Log battle</h3>
+        <label>Opponent <input [(ngModel)]="opponent" name="opponent" required /></label>
+        <label>
+          Team
+          <select [(ngModel)]="teamId" name="teamId">
+            @for (t of teams(); track t.id) {
+              <option [value]="t.id">{{ t.name }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Result
+          <select [(ngModel)]="result" name="result">
+            <option value="win">Win</option>
+            <option value="loss">Loss</option>
+          </select>
+        </label>
+        <button type="submit">Log battle</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Opponent</th><th>Result</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          @for (b of battles(); track b.id) {
+            <tr>
+              <td>{{ b.date }}</td>
+              <td>{{ b.opponent_name }}</td>
+              <td>{{ b.result }}</td>
+              <td>{{ b.score_trainer }}–{{ b.score_opponent }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="feed">
+      <div class="feed__head">
+        <h3>Live battle log</h3>
+        <button type="button" class="secondary" (click)="simulateLogLine()">+ Simulate</button>
+      </div>
+      <p class="note">Polling every 5s (no WebSocket) — see battle-log-live.service.ts</p>
+      <ul>
+        @for (line of feed(); track line.id + line.timestamp) {
+          <li [class]="'sev-' + line.severity">
+            <time>{{ line.timestamp | date: 'short' }}</time>
+            {{ line.message }}
+          </li>
+        } @empty {
+          <li class="muted">Waiting for new entries…</li>
+        }
+      </ul>
+    </aside>
+  </div>
+</section>

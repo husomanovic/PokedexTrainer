@@ -1,0 +1,48 @@
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.detail__hero {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.detail__hero img {
+  width: 120px;
+  height: 120px;
+  image-rendering: pixelated;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.cols ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.cols li {
+  margin-bottom: 0.35rem;
+}
+
+.abilities p {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.evo {
+  padding-left: 1.2rem;
+}
+
+.evo a {
+  color: #3b82f6;
+}
